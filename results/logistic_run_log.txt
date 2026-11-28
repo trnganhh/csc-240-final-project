@@ -1,0 +1,118 @@
+﻿loading 2024 (training year)
+  reading C:\Users\atran26\Desktop\csc-240-final-project\clean\natality_2024.parquet
+  2024: 3,512,780 rows, preterm 8.76%
+
+fitting Model 1a (age as a straight line)
+fitting Model 1b (age as categories)
+fitting Model 2a (pre-pregnancy only, 44 terms)
+  computing standard errors
+fitting Model 2b (+ prenatal care, 48 terms)
+  computing standard errors
+
+loading 2025 (test year, never fitted on)
+  reading C:\Users\atran26\Desktop\csc-240-final-project\clean\natality_2025.parquet
+  2025: 3,499,406 rows, preterm 8.78%
+
+==============================================================================
+PERFORMANCE
+==============================================================================
+                     model         data  roc_auc  pr_auc  brier  precision  recall     f1  threshold  base_rate
+     Model 1a (age linear) 2024 (train)   0.5209  0.0977 0.0799     0.1120  0.1560 0.1304     0.0954     0.0876
+     Model 1a (age linear)  2025 (test)   0.5225  0.0989 0.0801     0.1131  0.1617 0.1331     0.0954     0.0878
+Model 1b (age categorical) 2024 (train)   0.5279  0.0956 0.0798     0.1034  0.2507 0.1465     0.0977     0.0876
+Model 1b (age categorical)  2025 (test)   0.5296  0.0964 0.0800     0.1040  0.2596 0.1485     0.0977     0.0878
+  Model 2a (pre-pregnancy) 2024 (train)   0.6477  0.1755 0.0771     0.2173  0.2481 0.2317     0.1307     0.0876
+  Model 2a (pre-pregnancy)  2025 (test)   0.6493  0.1777 0.0773     0.2165  0.2538 0.2337     0.1307     0.0878
+Model 2b (+ prenatal care) 2024 (train)   0.6586  0.1857 0.0767     0.2303  0.2630 0.2456     0.1414     0.0876
+Model 2b (+ prenatal care)  2025 (test)   0.6602  0.1882 0.0768     0.2318  0.2644 0.2470     0.1414     0.0878
+
+H5: does the full model beat age-only by 0.05 AUC, on 2025?
+   Model 2a vs age linear      : +0.1269
+   Model 2a vs age categorical : +0.1198   <- the fair comparison
+   pre-registered target       : +0.0500
+   verdict: MET
+
+   adding prenatal-care timing : +0.0109
+   (treat this gain with suspicion -- see the note below)
+
+==============================================================================
+MODEL 1: AGE ALONE (unadjusted)
+==============================================================================
+  Maternal age (per year)            OR 1.013  (1.013-1.014)
+  Age 40+                            OR 1.675  (1.647-1.704)
+  Age 35-39                          OR 1.232  (1.218-1.246)
+  Age <20                            OR 1.208  (1.185-1.232)
+  Age 20-24                          OR 1.047  (1.035-1.059)
+  Age 30-34                          OR 1.034  (1.023-1.044)
+
+==============================================================================
+MODEL 2a: ADJUSTED ODDS RATIOS, PRE-PREGNANCY ONLY (2024)
+==============================================================================
+  Previous preterm birth               OR  3.81  (3.76-3.86)
+  Pre-pregnancy diabetes               OR  2.60  (2.54-2.66)
+  Pre-pregnancy hypertension           OR  2.07  (2.04-2.10)
+  BMI missing                          OR  1.71  (1.67-1.75)
+  Age 40+                              OR  1.55  (1.53-1.58)
+  First birth                          OR  1.49  (1.48-1.50)
+  Race: non-Hispanic Black             OR  1.42  (1.40-1.43)
+  Infertility treatment                OR  1.41  (1.37-1.44)
+  Smoked before pregnancy              OR  1.40  (1.38-1.43)
+  BMI underweight                      OR  1.39  (1.36-1.43)
+  [smoked_before missing]              OR  1.38  (1.31-1.45)
+  BMI obese 3                          OR  1.31  (1.29-1.33)
+  [first_baby missing]                 OR  1.30  (1.19-1.43)
+  Previous cesarean                    OR  1.30  (1.28-1.31)
+  Age 35-39                            OR  1.28  (1.27-1.30)
+  [prior_terminations missing]         OR  1.28  (1.19-1.36)
+  Race: non-Hispanic AIAN              OR  1.21  (1.16-1.26)
+  BMI obese 2                          OR  1.20  (1.18-1.22)
+  [hypertension_prepreg missing]       OR  1.17  (1.15-1.19)
+  [infertility_treatment missing]      OR  1.17  (1.15-1.19)
+  [prior_cesarean missing]             OR  1.17  (1.15-1.19)
+  [prior_preterm missing]              OR  1.17  (1.15-1.19)
+  [diabetes_prepreg missing]           OR  1.17  (1.15-1.19)
+  Race: non-Hispanic NHOPI             OR  1.14  (1.07-1.22)
+  BMI obese 1                          OR  1.11  (1.10-1.12)
+  Age 30-34                            OR  1.10  (1.09-1.11)
+  Prior terminations (per one)         OR  1.07  (1.07-1.08)
+  Race: non-Hispanic multiracial       OR  1.06  (1.04-1.09)
+  Education: some high school          OR  1.06  (1.04-1.07)
+  [education missing]                  OR  1.02  (0.99-1.05)   (not significant)
+  BMI overweight                       OR  1.01  (1.00-1.03)
+  Race: Hispanic                       OR  1.01  (1.00-1.02)
+  Age <20                              OR  1.01  (0.99-1.03)   (not significant)
+  Race: non-Hispanic Asian             OR  1.00  (0.98-1.01)   (not significant)
+  [race_hispanic missing]              OR  0.99  (0.95-1.03)   (not significant)
+  Height (per inch)                    OR  0.96  (0.96-0.96)
+  Age 20-24                            OR  0.94  (0.93-0.95)
+  Education: some college              OR  0.93  (0.92-0.95)
+  Education: associate degree          OR  0.90  (0.89-0.92)
+  Education: 8th grade or less         OR  0.89  (0.87-0.91)
+  [height_in missing]                  OR  0.78  (0.74-0.82)
+  Education: bachelor's degree         OR  0.73  (0.72-0.74)
+  Education: master's degree           OR  0.70  (0.68-0.71)
+  Education: doctorate/professional    OR  0.69  (0.67-0.70)
+
+==============================================================================
+PRENATAL CARE TIMING (Model 2b) -- READ THE CAVEAT
+==============================================================================
+  Prenatal care: none at all           OR  2.82  (2.77-2.87)
+  Prenatal care: not recorded          OR  1.81  (1.77-1.86)
+  Prenatal care: began 2nd trimester   OR  0.89  (0.88-0.90)
+  Prenatal care: began 3rd trimester   OR  0.76  (0.75-0.78)
+  A woman who delivers at 30 weeks cannot have begun care in month 8,
+  so late initiation looks protective when it is really just a sign
+  the pregnancy lasted. Report Model 2a as your main result.
+
+saved -> C:\Users\atran26\Desktop\csc-240-final-project\results/
+
+NOTE: with n=3.5 million, nearly everything reaches statistical
+significance. Judge these by the size of the odds ratio, not by p.
+fig1_odds_ratios.png
+fig2_roc_2025.png
+fig3_risk_deciles.png
+
+figures in C:\Users\atran26\Desktop\csc-240-final-project\figures:
+   fig1_odds_ratios.png
+   fig2_roc_2025.png
+   fig3_risk_deciles.png
