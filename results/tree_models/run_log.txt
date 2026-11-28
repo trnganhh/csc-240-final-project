@@ -1,65 +1,84 @@
-﻿train 800,000 (2024)  valid 300,000 (2024)  test 3,499,406 (2025)
-preterm rate  train 8.76%  valid 8.71%  test 8.78%
+﻿train 3,212,780 (2024)  valid 300,000 (2024)  test 3,499,406 (2025)
+preterm rate  train 8.76%  valid 8.72%  test 8.78%
 
-Tuning decision tree 
-  DT {'max_depth': 4, 'min_samples_leaf': 100}  valid AUC 0.5958  (2s)
-  DT {'max_depth': 4, 'min_samples_leaf': 500}  valid AUC 0.5958  (2s)
-  DT {'max_depth': 6, 'min_samples_leaf': 100}  valid AUC 0.6380  (3s)
-  DT {'max_depth': 6, 'min_samples_leaf': 500}  valid AUC 0.6377  (2s)
-  DT {'max_depth': 8, 'min_samples_leaf': 100}  valid AUC 0.6527  (3s)
-  DT {'max_depth': 8, 'min_samples_leaf': 500}  valid AUC 0.6526  (3s)
-  DT {'max_depth': 10, 'min_samples_leaf': 100}  valid AUC 0.6565  (4s)
-  DT {'max_depth': 10, 'min_samples_leaf': 500}  valid AUC 0.6571  (4s)
-  DT {'max_depth': 14, 'min_samples_leaf': 100}  valid AUC 0.6568  (5s)
-  DT {'max_depth': 14, 'min_samples_leaf': 500}  valid AUC 0.6603  (5s)
+=== 2a (pre-pregnancy): 19 model inputs ===
+  DT {'max_depth': 4, 'min_samples_leaf': 100}  valid AUC 0.5900  (1s)
+  DT {'max_depth': 4, 'min_samples_leaf': 500}  valid AUC 0.5900  (1s)
+  DT {'max_depth': 6, 'min_samples_leaf': 100}  valid AUC 0.6166  (2s)
+  DT {'max_depth': 6, 'min_samples_leaf': 500}  valid AUC 0.6166  (2s)
+  DT {'max_depth': 8, 'min_samples_leaf': 100}  valid AUC 0.6301  (2s)
+  DT {'max_depth': 8, 'min_samples_leaf': 500}  valid AUC 0.6304  (2s)
+  DT {'max_depth': 10, 'min_samples_leaf': 100}  valid AUC 0.6353  (2s)
+  DT {'max_depth': 10, 'min_samples_leaf': 500}  valid AUC 0.6367  (3s)
+  DT {'max_depth': 14, 'min_samples_leaf': 100}  valid AUC 0.6339  (3s)
+  DT {'max_depth': 14, 'min_samples_leaf': 500}  valid AUC 0.6393  (3s)
+  RF {'max_depth': 10, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.6458  (16s)
+  RF {'max_depth': 10, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.6459  (16s)
+  RF {'max_depth': 16, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.6488  (21s)
+  RF {'max_depth': 16, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.6482  (20s)
+  RF {'max_depth': None, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.6476  (24s)
+  RF {'max_depth': None, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.6482  (21s)
+  final Decision tree 2a (pre-pregnancy): {'max_depth': 14, 'min_samples_leaf': 500}  fit+predict 35s  AUC 2024-valid 0.6432  2025-test 0.6492
+  final Random forest 2a (pre-pregnancy): {'max_depth': 16, 'min_samples_leaf': 50, 'n_estimators': 300}  fit+predict 377s  AUC 2024-valid 0.6498  2025-test 0.6556
 
-Tuning random forest 
-  RF {'max_depth': 10, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.6658  (20s)
-  RF {'max_depth': 10, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.6651  (20s)
-  RF {'max_depth': 16, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.6709  (27s)
-  RF {'max_depth': 16, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.6698  (32s)
-  RF {'max_depth': None, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.6709  (32s)
-  RF {'max_depth': None, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.6701  (28s)
-  final RF {'max_depth': None, 'min_samples_leaf': 50, 'n_estimators': 300} fit in 93s
-  Age-only LR (baseline)       2024-valid AUC 0.5200  2025-test AUC 0.5225
-  Decision tree                2024-valid AUC 0.6603  2025-test AUC 0.6592
-  Random forest                2024-valid AUC 0.6716  2025-test AUC 0.6715
+=== 2b (+ prenatal care): 24 model inputs ===
+  DT {'max_depth': 4, 'min_samples_leaf': 100}  valid AUC 0.5856  (1s)
+  DT {'max_depth': 4, 'min_samples_leaf': 500}  valid AUC 0.5856  (1s)
+  DT {'max_depth': 6, 'min_samples_leaf': 100}  valid AUC 0.6164  (2s)
+  DT {'max_depth': 6, 'min_samples_leaf': 500}  valid AUC 0.6165  (2s)
+  DT {'max_depth': 8, 'min_samples_leaf': 100}  valid AUC 0.6339  (2s)
+  DT {'max_depth': 8, 'min_samples_leaf': 500}  valid AUC 0.6340  (2s)
+  DT {'max_depth': 10, 'min_samples_leaf': 100}  valid AUC 0.6419  (3s)
+  DT {'max_depth': 10, 'min_samples_leaf': 500}  valid AUC 0.6423  (3s)
+  DT {'max_depth': 14, 'min_samples_leaf': 100}  valid AUC 0.6455  (4s)
+  DT {'max_depth': 14, 'min_samples_leaf': 500}  valid AUC 0.6497  (4s)
+  RF {'max_depth': 10, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.6547  (15s)
+  RF {'max_depth': 10, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.6544  (15s)
+  RF {'max_depth': 16, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.6589  (20s)
+  RF {'max_depth': 16, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.6580  (21s)
+  RF {'max_depth': None, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.6582  (24s)
+  RF {'max_depth': None, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.6580  (21s)
+  final Decision tree 2b (+ prenatal care): {'max_depth': 14, 'min_samples_leaf': 500}  fit+predict 42s  AUC 2024-valid 0.6531  2025-test 0.6578
+  final Random forest 2b (+ prenatal care): {'max_depth': 16, 'min_samples_leaf': 50, 'n_estimators': 300}  fit+predict 368s  AUC 2024-valid 0.6593  2025-test 0.6647
 
-Tuning decision tree +PREVIS
-  DT {'max_depth': 4, 'min_samples_leaf': 100}  valid AUC 0.7125  (2s)
-  DT {'max_depth': 4, 'min_samples_leaf': 500}  valid AUC 0.7125  (2s)
-  DT {'max_depth': 6, 'min_samples_leaf': 100}  valid AUC 0.7335  (3s)
-  DT {'max_depth': 6, 'min_samples_leaf': 500}  valid AUC 0.7332  (3s)
-  DT {'max_depth': 8, 'min_samples_leaf': 100}  valid AUC 0.7399  (4s)
-  DT {'max_depth': 8, 'min_samples_leaf': 500}  valid AUC 0.7397  (4s)
-  DT {'max_depth': 10, 'min_samples_leaf': 100}  valid AUC 0.7434  (4s)
-  DT {'max_depth': 10, 'min_samples_leaf': 500}  valid AUC 0.7435  (5s)
-  DT {'max_depth': 14, 'min_samples_leaf': 100}  valid AUC 0.7423  (6s)
-  DT {'max_depth': 14, 'min_samples_leaf': 500}  valid AUC 0.7447  (6s)
+=== 2a + PREVIS (leakage): 20 model inputs ===
+  DT {'max_depth': 4, 'min_samples_leaf': 100}  valid AUC 0.7049  (2s)
+  DT {'max_depth': 4, 'min_samples_leaf': 500}  valid AUC 0.7049  (1s)
+  DT {'max_depth': 6, 'min_samples_leaf': 100}  valid AUC 0.7181  (2s)
+  DT {'max_depth': 6, 'min_samples_leaf': 500}  valid AUC 0.7181  (2s)
+  DT {'max_depth': 8, 'min_samples_leaf': 100}  valid AUC 0.7283  (3s)
+  DT {'max_depth': 8, 'min_samples_leaf': 500}  valid AUC 0.7286  (3s)
+  DT {'max_depth': 10, 'min_samples_leaf': 100}  valid AUC 0.7314  (3s)
+  DT {'max_depth': 10, 'min_samples_leaf': 500}  valid AUC 0.7318  (3s)
+  DT {'max_depth': 14, 'min_samples_leaf': 100}  valid AUC 0.7274  (4s)
+  DT {'max_depth': 14, 'min_samples_leaf': 500}  valid AUC 0.7326  (4s)
+  RF {'max_depth': 10, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.7379  (17s)
+  RF {'max_depth': 10, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.7376  (18s)
+  RF {'max_depth': 16, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.7409  (23s)
+  RF {'max_depth': 16, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.7396  (22s)
+  RF {'max_depth': None, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.7408  (25s)
+  RF {'max_depth': None, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.7400  (22s)
+  final Decision tree 2a + PREVIS (leakage): {'max_depth': 14, 'min_samples_leaf': 500}  fit+predict 41s  AUC 2024-valid 0.7371  2025-test 0.7394
+  final Random forest 2a + PREVIS (leakage): {'max_depth': 16, 'min_samples_leaf': 50, 'n_estimators': 300}  fit+predict 400s  AUC 2024-valid 0.7415  2025-test 0.7446
 
-Tuning random forest +PREVIS
-  RF {'max_depth': 10, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.7488  (21s)
-  RF {'max_depth': 10, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.7483  (20s)
-  RF {'max_depth': 16, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.7548  (27s)
-  RF {'max_depth': 16, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.7525  (26s)
-  RF {'max_depth': None, 'min_samples_leaf': 50, 'n_estimators': 100}  valid AUC 0.7561  (31s)
-  RF {'max_depth': None, 'min_samples_leaf': 200, 'n_estimators': 100}  valid AUC 0.7531  (27s)
-  final RF {'max_depth': None, 'min_samples_leaf': 50, 'n_estimators': 300} fit in 93s
-  Decision tree+PREVIS         2024-valid AUC 0.7447  2025-test AUC 0.7509
-  Random forest+PREVIS         2024-valid AUC 0.7564  2025-test AUC 0.7609
-
-                         f1_test_2025  f1_valid_2024  pr_auc_test_2025  pr_auc_valid_2024  roc_auc_test_2025  roc_auc_valid_2024  auc_drop_2024_to_2025
-model                                                                                                                                                 
-Age-only LR (baseline)        0.1615         0.1602            0.0989             0.0970             0.5225              0.5200                -0.0025
-Decision tree                 0.2503         0.2470            0.1844             0.1818             0.6592              0.6603                 0.0011
-Random forest                 0.2562         0.2559            0.1953             0.1920             0.6715              0.6716                 0.0002
-Decision tree+PREVIS          0.3229         0.3151            0.2604             0.2509             0.7509              0.7447                -0.0063
-Random forest+PREVIS          0.3334         0.3270            0.2771             0.2689             0.7609              0.7564                -0.0045
+                              model         data  roc_auc  pr_auc  brier  precision  recall     f1  threshold  base_rate
+   Decision tree 2a (pre-pregnancy) 2024 (valid)   0.6432  0.1719 0.0769     0.2145  0.2468 0.2295     0.1416     0.0872
+   Decision tree 2a (pre-pregnancy)  2025 (test)   0.6492  0.1761 0.0773     0.2141  0.2551 0.2328     0.1416     0.0878
+   Random forest 2a (pre-pregnancy) 2024 (valid)   0.6498  0.1780 0.0767     0.2186  0.2508 0.2336     0.1313     0.0872
+   Random forest 2a (pre-pregnancy)  2025 (test)   0.6556  0.1820 0.0770     0.2185  0.2592 0.2371     0.1313     0.0878
+ Decision tree 2b (+ prenatal care) 2024 (valid)   0.6531  0.1816 0.0764     0.2263  0.2600 0.2420     0.1470     0.0872
+ Decision tree 2b (+ prenatal care)  2025 (test)   0.6578  0.1854 0.0768     0.2289  0.2662 0.2461     0.1470     0.0878
+ Random forest 2b (+ prenatal care) 2024 (valid)   0.6593  0.1875 0.0763     0.2291  0.2629 0.2449     0.1405     0.0872
+ Random forest 2b (+ prenatal care)  2025 (test)   0.6647  0.1913 0.0766     0.2323  0.2696 0.2496     0.1405     0.0878
+Decision tree 2a + PREVIS (leakage) 2024 (valid)   0.7371  0.2355 0.0735     0.2674  0.3073 0.2860     0.1952     0.0872
+Decision tree 2a + PREVIS (leakage)  2025 (test)   0.7394  0.2399 0.0738     0.2733  0.3131 0.2919     0.1952     0.0878
+Random forest 2a + PREVIS (leakage) 2024 (valid)   0.7415  0.2432 0.0732     0.2736  0.3139 0.2924     0.1819     0.0872
+Random forest 2a + PREVIS (leakage)  2025 (test)   0.7446  0.2485 0.0735     0.2802  0.3212 0.2993     0.1819     0.0878
 
 H6 leakage (2025 test)
                 auc_without  auc_with_PREVIS  pr_auc_without  pr_auc_with_PREVIS  auc_gain
-Decision tree       0.6592           0.7509          0.1844              0.2604    0.0917
-Random forest       0.6715           0.7609          0.1953              0.2771    0.0895
+Decision tree       0.6492           0.7394          0.1761              0.2399    0.0902
+Random forest       0.6556           0.7446          0.1820              0.2485    0.0890
 
 Permutation importance (random forest) ...
 

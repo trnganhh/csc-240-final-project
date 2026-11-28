@@ -1,182 +1,272 @@
 {
-  "decision_tree": [
+  "Decision tree 2a (pre-pregnancy)": [
     {
       "max_depth": 4,
       "min_samples_leaf": 100,
-      "valid_auc": 0.5958
+      "valid_auc": 0.59
     },
     {
       "max_depth": 4,
       "min_samples_leaf": 500,
-      "valid_auc": 0.5958
+      "valid_auc": 0.59
     },
     {
       "max_depth": 6,
       "min_samples_leaf": 100,
-      "valid_auc": 0.638
+      "valid_auc": 0.6166
     },
     {
       "max_depth": 6,
       "min_samples_leaf": 500,
-      "valid_auc": 0.6377
+      "valid_auc": 0.6166
     },
     {
       "max_depth": 8,
       "min_samples_leaf": 100,
-      "valid_auc": 0.6527
+      "valid_auc": 0.6301
     },
     {
       "max_depth": 8,
       "min_samples_leaf": 500,
-      "valid_auc": 0.6526
+      "valid_auc": 0.6304
     },
     {
       "max_depth": 10,
       "min_samples_leaf": 100,
-      "valid_auc": 0.6565
+      "valid_auc": 0.6353
     },
     {
       "max_depth": 10,
       "min_samples_leaf": 500,
-      "valid_auc": 0.6571
+      "valid_auc": 0.6367
     },
     {
       "max_depth": 14,
       "min_samples_leaf": 100,
-      "valid_auc": 0.6568
+      "valid_auc": 0.6339
     },
     {
       "max_depth": 14,
       "min_samples_leaf": 500,
-      "valid_auc": 0.6603
+      "valid_auc": 0.6393
     }
   ],
-  "random_forest": [
+  "Random forest 2a (pre-pregnancy)": [
     {
       "max_depth": 10,
       "min_samples_leaf": 50,
       "n_estimators": 100,
-      "valid_auc": 0.6658
+      "valid_auc": 0.6458
     },
     {
       "max_depth": 10,
       "min_samples_leaf": 200,
       "n_estimators": 100,
-      "valid_auc": 0.6651
+      "valid_auc": 0.6459
     },
     {
       "max_depth": 16,
       "min_samples_leaf": 50,
       "n_estimators": 100,
-      "valid_auc": 0.6709
+      "valid_auc": 0.6488
     },
     {
       "max_depth": 16,
       "min_samples_leaf": 200,
       "n_estimators": 100,
-      "valid_auc": 0.6698
+      "valid_auc": 0.6482
     },
     {
       "max_depth": null,
       "min_samples_leaf": 50,
       "n_estimators": 100,
-      "valid_auc": 0.6709
+      "valid_auc": 0.6476
     },
     {
       "max_depth": null,
       "min_samples_leaf": 200,
       "n_estimators": 100,
-      "valid_auc": 0.6701
+      "valid_auc": 0.6482
     }
   ],
-  "decision_tree+PREVIS": [
+  "Decision tree 2b (+ prenatal care)": [
     {
       "max_depth": 4,
       "min_samples_leaf": 100,
-      "valid_auc": 0.7125
+      "valid_auc": 0.5856
     },
     {
       "max_depth": 4,
       "min_samples_leaf": 500,
-      "valid_auc": 0.7125
+      "valid_auc": 0.5856
     },
     {
       "max_depth": 6,
       "min_samples_leaf": 100,
-      "valid_auc": 0.7335
+      "valid_auc": 0.6164
     },
     {
       "max_depth": 6,
       "min_samples_leaf": 500,
-      "valid_auc": 0.7332
+      "valid_auc": 0.6165
     },
     {
       "max_depth": 8,
       "min_samples_leaf": 100,
-      "valid_auc": 0.7399
+      "valid_auc": 0.6339
     },
     {
       "max_depth": 8,
       "min_samples_leaf": 500,
-      "valid_auc": 0.7397
+      "valid_auc": 0.634
     },
     {
       "max_depth": 10,
       "min_samples_leaf": 100,
-      "valid_auc": 0.7434
+      "valid_auc": 0.6419
     },
     {
       "max_depth": 10,
       "min_samples_leaf": 500,
-      "valid_auc": 0.7435
+      "valid_auc": 0.6423
     },
     {
       "max_depth": 14,
       "min_samples_leaf": 100,
-      "valid_auc": 0.7423
+      "valid_auc": 0.6455
     },
     {
       "max_depth": 14,
       "min_samples_leaf": 500,
-      "valid_auc": 0.7447
+      "valid_auc": 0.6497
     }
   ],
-  "random_forest+PREVIS": [
+  "Random forest 2b (+ prenatal care)": [
     {
       "max_depth": 10,
       "min_samples_leaf": 50,
       "n_estimators": 100,
-      "valid_auc": 0.7488
+      "valid_auc": 0.6547
     },
     {
       "max_depth": 10,
       "min_samples_leaf": 200,
       "n_estimators": 100,
-      "valid_auc": 0.7483
+      "valid_auc": 0.6544
     },
     {
       "max_depth": 16,
       "min_samples_leaf": 50,
       "n_estimators": 100,
-      "valid_auc": 0.7548
+      "valid_auc": 0.6589
     },
     {
       "max_depth": 16,
       "min_samples_leaf": 200,
       "n_estimators": 100,
-      "valid_auc": 0.7525
+      "valid_auc": 0.658
     },
     {
       "max_depth": null,
       "min_samples_leaf": 50,
       "n_estimators": 100,
-      "valid_auc": 0.7561
+      "valid_auc": 0.6582
     },
     {
       "max_depth": null,
       "min_samples_leaf": 200,
       "n_estimators": 100,
-      "valid_auc": 0.7531
+      "valid_auc": 0.658
+    }
+  ],
+  "Decision tree 2a + PREVIS (leakage)": [
+    {
+      "max_depth": 4,
+      "min_samples_leaf": 100,
+      "valid_auc": 0.7049
+    },
+    {
+      "max_depth": 4,
+      "min_samples_leaf": 500,
+      "valid_auc": 0.7049
+    },
+    {
+      "max_depth": 6,
+      "min_samples_leaf": 100,
+      "valid_auc": 0.7181
+    },
+    {
+      "max_depth": 6,
+      "min_samples_leaf": 500,
+      "valid_auc": 0.7181
+    },
+    {
+      "max_depth": 8,
+      "min_samples_leaf": 100,
+      "valid_auc": 0.7283
+    },
+    {
+      "max_depth": 8,
+      "min_samples_leaf": 500,
+      "valid_auc": 0.7286
+    },
+    {
+      "max_depth": 10,
+      "min_samples_leaf": 100,
+      "valid_auc": 0.7314
+    },
+    {
+      "max_depth": 10,
+      "min_samples_leaf": 500,
+      "valid_auc": 0.7318
+    },
+    {
+      "max_depth": 14,
+      "min_samples_leaf": 100,
+      "valid_auc": 0.7274
+    },
+    {
+      "max_depth": 14,
+      "min_samples_leaf": 500,
+      "valid_auc": 0.7326
+    }
+  ],
+  "Random forest 2a + PREVIS (leakage)": [
+    {
+      "max_depth": 10,
+      "min_samples_leaf": 50,
+      "n_estimators": 100,
+      "valid_auc": 0.7379
+    },
+    {
+      "max_depth": 10,
+      "min_samples_leaf": 200,
+      "n_estimators": 100,
+      "valid_auc": 0.7376
+    },
+    {
+      "max_depth": 16,
+      "min_samples_leaf": 50,
+      "n_estimators": 100,
+      "valid_auc": 0.7409
+    },
+    {
+      "max_depth": 16,
+      "min_samples_leaf": 200,
+      "n_estimators": 100,
+      "valid_auc": 0.7396
+    },
+    {
+      "max_depth": null,
+      "min_samples_leaf": 50,
+      "n_estimators": 100,
+      "valid_auc": 0.7408
+    },
+    {
+      "max_depth": null,
+      "min_samples_leaf": 200,
+      "n_estimators": 100,
+      "valid_auc": 0.74
     }
   ]
 }
