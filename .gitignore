@@ -10,3 +10,7 @@ clean/*.csv
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+
+# Model test-set predictions (large, regenerate with the scripts)
+results/**/predictions_*.parquet
+.DS_Store
