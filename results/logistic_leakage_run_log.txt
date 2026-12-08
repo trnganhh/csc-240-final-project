@@ -1,0 +1,35 @@
+/Users/trannguyetanh/Desktop/CSC/CSC 240/csc-240-final-project/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+loading 2024 (training year) and 2025 (test year)
+  reading /Users/trannguyetanh/Desktop/CSC/CSC 240/csc-240-final-project/clean/natality_2024.parquet
+  2024: 3,512,780 rows, preterm 8.76%
+  reading /Users/trannguyetanh/Desktop/CSC/CSC 240/csc-240-final-project/clean/natality_2025.parquet
+  2025: 3,499,406 rows, preterm 8.78%
+  Model 2a (pre-pregnancy)               2025 AUC 0.6494  PR-AUC 0.1778  (18s)
+/Users/trannguyetanh/Desktop/CSC/CSC 240/csc-240-final-project/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+  Model 2b (+ prenatal care)             2025 AUC 0.6601  PR-AUC 0.1882  (19s)
+/Users/trannguyetanh/Desktop/CSC/CSC 240/csc-240-final-project/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+  Model 2c (+ prenatal visits)           2025 AUC 0.7377  PR-AUC 0.2543  (17s)
+/Users/trannguyetanh/Desktop/CSC/CSC 240/csc-240-final-project/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+      OR per unit of prenatal_visits: 0.819
+  Model 2d (+ weight gain)               2025 AUC 0.6730  PR-AUC 0.1950  (19s)
+/Users/trannguyetanh/Desktop/CSC/CSC 240/csc-240-final-project/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+      OR per unit of weight_gain: 0.984
+  Model 2e (+ visits and weight gain)    2025 AUC 0.7394  PR-AUC 0.2598  (18s)
+      OR per unit of prenatal_visits: 0.822
+      OR per unit of weight_gain: 0.986
+
+======================================================================
+H6: 2025 test ROC-AUC, change vs. the clean model (2a)
+======================================================================
+  Model 2a (pre-pregnancy)               0.649   (+0.000)
+  Model 2b (+ prenatal care)             0.660   (+0.011)
+  Model 2c (+ prenatal visits)           0.738   (+0.088)
+  Model 2d (+ weight gain)               0.673   (+0.024)
+  Model 2e (+ visits and weight gain)    0.739   (+0.090)
+
+saved -> /Users/trannguyetanh/Desktop/CSC/CSC 240/csc-240-final-project/results/logistic_leakage_h6.csv
